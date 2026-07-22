@@ -9,19 +9,24 @@ import { vendors } from "../../mock/vendors";
 import styles from "./Vendors.module.css";
 
 function Vendors() {
-  const [search, setSearch] = useState("");
-
+  const [filters, setFilters] = useState({
+  search: "",
+  status: "All",
+});
   const filteredVendors = useMemo(() => {
-    const keyword = search.toLowerCase().trim();
+  const { search, status } = filters;
 
-    if (!keyword) return vendors;
+  return vendors.filter((vendor) => {
+    const matchesSearch =
+      vendor.name.toLowerCase().includes(search.toLowerCase()) ||
+      vendor.code.toLowerCase().includes(search.toLowerCase());
 
-    return vendors.filter(
-      ({ name, code }) =>
-        name.toLowerCase().includes(keyword) ||
-        code.toLowerCase().includes(keyword)
-    );
-  }, [search]);
+    const matchesStatus =
+      status === "All" || vendor.status === status;
+
+    return matchesSearch && matchesStatus;
+  });
+}, [filters]);
 
   return (
     <>
@@ -33,8 +38,8 @@ function Vendors() {
 
       <Card className={styles.content}>
         <VendorFilters
-          search={search}
-          onSearchChange={setSearch}
+          filters={filters}
+          setFilters={setFilters}
         />
 
         <VendorTable vendors={filteredVendors} />
