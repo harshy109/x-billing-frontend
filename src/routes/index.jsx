@@ -8,7 +8,7 @@ import {
 import PageLayout from "../components/layout/PageLayout/PageLayout";
 
 import Dashboard from "../pages/Dashboard/Dashboard";
-import Vendors from "../pages/Vendors/Vendors";
+import Vendors from "../pages/Vendors";
 import BillingConfig from "../pages/BillingConfig/BillingConfig";
 import BillingJobs from "../pages/BillingJobs/BillingJobs";
 

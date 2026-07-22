@@ -21,7 +21,10 @@ function Button({
       disabled={disabled || loading}
       {...props}
     >
-      {loading ? "Loading..." : children}
+      <>
+  {loading && <span className={styles.spinner} />}
+  {loading ? "Loading" : children}
+</>
     </button>
   );
 }

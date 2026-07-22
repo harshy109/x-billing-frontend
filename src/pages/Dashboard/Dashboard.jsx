@@ -1,6 +1,7 @@
 import React from 'react'
 import { useLocation } from "react-router-dom";
-import Button from '../../components/ui/Button';
+import { PageHeader, Button, Card } from '../../components/ui';
+
 
 
 
@@ -14,23 +15,16 @@ const Dashboard = () => {
 
 const { pathname } = useLocation();
   return (
-    <div>Dashboard
-      <h2>{titles[pathname]}</h2>
-      <Button>
-        Primary
-      </Button>
-      <Button variant="secondary">
-        Secondary
-      </Button>
-
-      <Button variant="danger">
-        Delete
-      </Button>
-
-      <Button loading>
-        Save
-      </Button>
-    </div>
+    <>
+    <PageHeader
+        title="Dashboard"
+        description="Monitor billing activity and platform health."
+        actions={<Button>+ New Vendor</Button>}
+      />
+      <Card>
+        Dashboard Content
+      </Card>
+    </>
   )
 }
 

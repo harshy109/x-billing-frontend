@@ -27,6 +27,8 @@
 
 .primary:hover:not(:disabled) {
   opacity: 0.9;
+
+  background-color: var(--color-primary-hover);
 }
 
 .secondary {
@@ -41,7 +43,7 @@
 }
 
 .danger {
-  background: #dc2626;
+  background: var(--color-danger);
   color: white;
 }
 
@@ -64,4 +66,22 @@
 .lg {
   padding: 12px 22px;
   font-size: 16px;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: white;
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
