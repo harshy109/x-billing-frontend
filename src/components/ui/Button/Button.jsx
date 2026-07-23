@@ -5,7 +5,8 @@ function Button({
   children,
   variant = "primary",
   size = "md",
-  loading = false,
+  fullWidth = false,
+  isLoading = false,
   disabled = false,
   className,
   ...props
@@ -16,15 +17,20 @@ function Button({
         styles.button,
         styles[variant],
         styles[size],
+        fullWidth && styles.fullWidth,
         className
       )}
-      disabled={disabled || loading}
+      disabled={disabled || isLoading}
       {...props}
     >
-      <>
-  {loading && <span className={styles.spinner} />}
-  {loading ? "Loading" : children}
-</>
+      {isLoading ? (
+        <>
+          <span className={styles.spinner} />
+          Loading...
+        </>
+      ) : (
+        children
+      )}
     </button>
   );
 }

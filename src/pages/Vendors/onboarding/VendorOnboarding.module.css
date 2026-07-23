@@ -1,0 +1,140 @@
+.container {
+  padding: var(--space-8);
+}
+
+/* ---------- Stepper ---------- */
+
+.stepper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-8);
+}
+
+.step {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: calc(50% + 24px);
+  width: calc(100% - 48px);
+  height: 2px;
+  background: var(--color-border);
+}
+
+.completed:not(:last-child)::after {
+  background: var(--color-primary);
+}
+
+.circle {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+
+  background: white;
+  color: var(--color-text);
+
+  font-weight: 600;
+
+  z-index: 1;
+}
+
+.active .circle {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.completed .circle {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.label {
+  margin-top: var(--space-3);
+
+  text-align: center;
+
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+}
+
+.active .label {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* ---------- Content ---------- */
+
+.content {
+  min-height: 450px;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-8);
+}
+
+.title {
+  margin-bottom: var(--space-6);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.review {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.review p {
+  margin-bottom: var(--space-3);
+}
+
+.reviewSection {
+  margin-bottom: var(--space-8);
+  padding: var(--space-6);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.reviewSection h3 {
+  margin-bottom: var(--space-4);
+}
+
+.reviewGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-6);
+}
+
+.reviewGrid p {
+  margin: 0;
+}
