@@ -50,11 +50,18 @@ const STEP_FIELDS = [
   [],
 ];
 
+const STEP_COMPONENTS = [
+  VendorInfoStep,
+  OrganizationStep,
+  AdminStep,
+  ReviewStep,
+];
+
 function VendorOnboarding() {
   const [currentStep, setCurrentStep] = useState(0);
 
   const methods = useForm({
-     resolver: zodResolver(vendorSchema),
+    resolver: zodResolver(vendorSchema),
 
     defaultValues: {
       vendor: {
@@ -95,32 +102,12 @@ function VendorOnboarding() {
   });
 
   const {
-  handleSubmit,
-  formState: { isSubmitting },
-} = methods;
+    handleSubmit,
+    trigger,
+    formState: { isSubmitting },
+  } = methods;
 
-  const renderStep = () => {
-    switch (currentStep) {
-      case 0:
-        return (
-          <VendorInfoStep
-          />
-        );
-      case 1:
-        return (
-          <OrganizationStep
-          />
-        );
-      case 2:
-        return (
-          <AdminStep />
-        );
-      case 3:
-        return <ReviewStep />;
-      default:
-        return null;
-    }
-  };
+  const CurrentStep = STEP_COMPONENTS[currentStep];
 
   // const handleNext = () => {
   //   if (currentStep < STEPS.length - 1) {
@@ -142,9 +129,9 @@ function VendorOnboarding() {
     }
   };
 
-  const onSubmit = (data)=>{
+  const onSubmit = (data) => {
     console.log("Form data: ", data);
-  }
+  };
 
   return (
     <FormProvider {...methods}>
@@ -177,7 +164,9 @@ function VendorOnboarding() {
             ))}
           </div>
 
-          <div className={styles.content}>{renderStep()}</div>
+          <div className={styles.content}>
+            <CurrentStep />
+          </div>
 
           <div className={styles.footer}>
             <Button
@@ -189,7 +178,9 @@ function VendorOnboarding() {
             </Button>
 
             {currentStep === STEPS.length - 1 ? (
-              <Button onClick={handleSubmit(onSubmit)} isLoading={isSubmitting}>
+              <Button 
+              onClick={handleSubmit(onSubmit)} 
+              isLoading={isSubmitting}>
                 Create Vendor
               </Button>
             ) : (
