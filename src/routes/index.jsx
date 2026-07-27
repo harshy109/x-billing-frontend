@@ -1,9 +1,4 @@
-import {
-  BrowserRouter,
-  Navigate,
-  Route,
-  Routes,
-} from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import PageLayout from "../components/layout/PageLayout/PageLayout";
 
@@ -12,7 +7,7 @@ import Vendors from "../pages/Vendors";
 import BillingConfig from "../pages/BillingConfig/BillingConfig";
 import BillingJobs from "../pages/BillingJobs/BillingJobs";
 import VendorOnboarding from "../pages/Vendors/VendorOnboarding";
-
+import VendorPage from "../pages/Vendors/VendorPage";
 
 function AppRoutes() {
   return (
@@ -23,10 +18,8 @@ function AppRoutes() {
 
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/vendors" element={<Vendors />} />
-          <Route
-        path="/vendors/new"
-        element={<VendorOnboarding />}
-      />
+          <Route path="/vendors/new" element={<VendorOnboarding />} />
+          <Route path="/vendors/:id/edit" element={<VendorOnboarding />} />
           <Route path="/billing-config" element={<BillingConfig />} />
           <Route path="/billing-jobs" element={<BillingJobs />} />
         </Route>

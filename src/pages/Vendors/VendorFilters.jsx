@@ -1,4 +1,5 @@
 import { Input } from "../../components/ui";
+import Select from "../../components/ui/Select/Select";
 
 function VendorFilters({ filters, setFilters }) {
   const handleSearch = (e) => {
@@ -31,17 +32,17 @@ function VendorFilters({ filters, setFilters }) {
         onChange={(e) => updateFilter("search", e.target.value)}
       />
 
-      <div>
-        <label>Status</label>
+      <div style={{display:"flex",flexDirection:"column",gap:"10px"}}>
+        <label >Status</label>
 
-        <select
+        <Select
           value={filters.status}
           onChange={(e) => updateFilter("status", e.target.value)}
         >
           <option>All</option>
           <option>Active</option>
           <option>Inactive</option>
-        </select>
+        </Select>
       </div>
     </div>
   );

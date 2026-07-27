@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
 import { FormProvider, useForm } from "react-hook-form";
 import clsx from "clsx";
 import { Check } from "lucide-react";
@@ -10,6 +11,10 @@ import VendorInfoStep from "./onboarding/VendorInfoStep";
 import OrganizationStep from "./onboarding/OrganizationStep";
 import AdminStep from "./onboarding/AdminStep";
 import ReviewStep from "./onboarding/ReviewStep";
+
+import { vendorService } from "../../services/vendorService";
+import { message } from "antd";
+import { useNavigate } from "react-router-dom";
 
 import styles from "./onboarding/VendorOnboarding.module.css";
 
@@ -59,6 +64,9 @@ const STEP_COMPONENTS = [
 
 function VendorOnboarding() {
   const [currentStep, setCurrentStep] = useState(0);
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const isEditMode = Boolean(id);
 
   const methods = useForm({
     resolver: zodResolver(vendorSchema),
@@ -104,16 +112,25 @@ function VendorOnboarding() {
   const {
     handleSubmit,
     trigger,
+    reset,
     formState: { isSubmitting },
   } = methods;
 
   const CurrentStep = STEP_COMPONENTS[currentStep];
 
-  // const handleNext = () => {
-  //   if (currentStep < STEPS.length - 1) {
-  //     setCurrentStep((prev) => prev + 1);
-  //   }
-  // };
+  useEffect(() => {
+    if (!isEditMode) return;
+    const fetchVendorsData = async () => {
+      try {
+        const response = await vendorService.getVendorById(id);
+        reset(response.data.data);
+      } catch (error) {
+        message.error("Unable to load vendor!");
+        navigate("/vendors");
+      }
+    };
+    fetchVendorsData();
+  }, [id, isEditMode, navigate, reset]);
 
   const handleNext = async () => {
     const valid = await methods.trigger(STEP_FIELDS[currentStep]);
@@ -129,16 +146,46 @@ function VendorOnboarding() {
     }
   };
 
-  const onSubmit = (data) => {
-    console.log("Form data: ", data);
+  const onSubmit = async (data) => {
+    try {
+      //console.log("Submitting...", data);
+
+      let response;
+
+      if (isEditMode) {
+        response = await vendorService.updateVendor(id, data);
+      } else {
+        response = await vendorService.createVendor(data);
+      }
+
+      console.log(response);
+
+      if (isEditMode) {
+        message.success(response.message || "Vendor updated successfully.");
+      } else {
+        message.success(response.message || "Vendor created successfully.");
+      }
+
+      navigate("/vendors");
+    } catch (error) {
+      console.error(error);
+
+      message.error(
+        error?.response?.data?.message || "Failed to create vendor.",
+      );
+    }
   };
 
   return (
     <FormProvider {...methods}>
       <>
         <PageHeader
-          title="Vendor Onboarding"
-          description="Create a new vendor account."
+          title={isEditMode ? "Edit Vendor" : "Vendor Onboarding"}
+          description={
+            isEditMode
+              ? "Update vendor information."
+              : "Create a new vendor account."
+          }
         />
 
         <Card className={styles.container}>
@@ -178,10 +225,8 @@ function VendorOnboarding() {
             </Button>
 
             {currentStep === STEPS.length - 1 ? (
-              <Button 
-              onClick={handleSubmit(onSubmit)} 
-              isLoading={isSubmitting}>
-                Create Vendor
+              <Button onClick={handleSubmit(onSubmit)} isLoading={isSubmitting}>
+                {isEditMode ? "Update Vendor" : "Create Vendor"}
               </Button>
             ) : (
               <Button onClick={handleNext}>Next</Button>

@@ -1,8 +1,11 @@
-import VendorRow from "./VendorRow";
+import {useState, useEffect} from "react";
 
+import VendorRow from "./VendorRow";
+import {vendorService} from "../../services/vendorService"
 import styles from "./Vendors.module.css";
 
-function VendorTable({vendors}) {
+function VendorTable({vendors, onDeleteSuccess}) {
+  
   return (
     <table className={styles.table}>
       <thead>
@@ -18,8 +21,11 @@ function VendorTable({vendors}) {
       <tbody>
         {vendors.map((vendor) => (
           <VendorRow
-            key={vendor.id}
-            vendor={vendor}
+            key={vendor._id}
+            vendor={vendor.vendor}
+            status={vendor.status}
+            id={vendor._id}
+            onDeleteSuccess = {onDeleteSuccess}
           />
         ))}
       </tbody>
