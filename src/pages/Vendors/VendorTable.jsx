@@ -15,6 +15,7 @@ function VendorTable({vendors, onDeleteSuccess}) {
           <th>Type</th>
           <th>Country</th>
           <th>Status</th>
+          <th>Actions</th>
         </tr>
       </thead>
 

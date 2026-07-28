@@ -3,6 +3,7 @@ import {
   Building2,
   Settings,
   ReceiptText,
+  CreditCard,
 } from "lucide-react";
 
 export const navigationItems = [
@@ -15,6 +16,11 @@ export const navigationItems = [
     label: "Vendors",
     path: "/vendors",
     icon: Building2,
+  },
+  {
+    label: "Billing",
+    path: "/billing",
+    icon: CreditCard,
   },
   {
     label: "Billing Config",

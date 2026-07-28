@@ -1,7 +1,7 @@
 import styles from "./Vendors.module.css";
 import { Badge } from "../../components/ui";
 import { Modal } from "antd";
-import {SquarePen, Trash2} from "lucide-react"
+import {Eye, SquarePen, Trash2} from "lucide-react"
 import { vendorService } from "../../services/vendorService";
 import { useNavigate } from "react-router-dom";
 function VendorRow({ vendor, status, id , onDeleteSuccess}) {
@@ -28,10 +28,6 @@ function VendorRow({ vendor, status, id , onDeleteSuccess}) {
     },
   });
 }
-  function handleEdit(id){
-    // const response = await vendorService.updateVendor(id, data);
-    console.log(id);
-  }
   return (
     <tr>
       <td>{vendor.vendorCode}</td>
@@ -48,8 +44,9 @@ function VendorRow({ vendor, status, id , onDeleteSuccess}) {
       </td>
       <td>
         <div className={styles.actions}>
-          <Trash2 onClick={()=>handleDelete(id)}/>
-          <SquarePen onClick={()=>navigate(`/vendors/${id}/edit`)}/>
+          <Eye onClick={() => navigate(`/vendors/${id}/details`)}/>
+          <SquarePen onClick={() => navigate(`/vendors/${id}/edit`)}/>
+          <Trash2 onClick={() => handleDelete(id)}/>
             {/* <Button onClick={() => navigate(`/vendors/${vendor._id}/edit`)}>
                 Edit
             </Button> */}
