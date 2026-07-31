@@ -12,14 +12,21 @@
 }
 
 .left h2 {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 600;
+  color: #111827;
 }
 
 .right {
   display: flex;
   align-items: center;
   gap: 16px;
+}
+
+.searchBox {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .search {
@@ -65,4 +72,41 @@
 
   font-size: 14px;
   font-weight: 600;
+}
+
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 28px 24px;
+}
+
+.logoIcon {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 12px;
+
+  background: #2563eb;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.logo h2 {
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.logo p {
+  color: #94a3b8;
+  font-size: 14px;
 }

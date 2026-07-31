@@ -1,24 +1,24 @@
-import api from "./api/axios";
+import vendorApi from "./api/vendorAxios";
 import { API_ENDPOINTS } from "./api/endpoints";
 
 export const vendorService = {
   getVendors() {
-    return api.get(API_ENDPOINTS.VENDORS.LIST);
+    return vendorApi.get(API_ENDPOINTS.VENDORS.LIST);
   },
 
   getVendorById(id) {
-    return api.get(API_ENDPOINTS.VENDORS.GET_BY_ID(id));
+    return vendorApi.get(API_ENDPOINTS.VENDORS.GET_BY_ID(id));
   },
 
   createVendor(data) {
-    return api.post(API_ENDPOINTS.VENDORS.CREATE, data);
+    return vendorApi.post(API_ENDPOINTS.VENDORS.CREATE, data);
   },
 
   updateVendor(id, data) {
-    return api.put(API_ENDPOINTS.VENDORS.UPDATE(id), data);
+    return vendorApi.put(API_ENDPOINTS.VENDORS.UPDATE(id), data);
   },
 
   deleteVendor(id) {
-    return api.delete(API_ENDPOINTS.VENDORS.DELETE(id));
+    return vendorApi.delete(API_ENDPOINTS.VENDORS.DELETE(id));
   },
 };

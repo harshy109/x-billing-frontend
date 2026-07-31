@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const vendorSchema = z.object({
   vendor: z.object({
-    vendorName: z.string().min(1, "Vendor Name is required"),
+    vendorName: z.string().min(1, "Vendor Name is required").max(30, "Vendor Name must be 30 characters or less."),
     vendorCode: z.string().min(1, "Vendor Code is required"),
     businessType: z.string().min(1, "Business Type is required"),
     country: z.string().min(1, "Country is required"),

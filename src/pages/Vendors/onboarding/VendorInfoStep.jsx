@@ -9,7 +9,6 @@ function VendorInfoStep() {
   return (
     <>
       <h2 className={styles.title}>Vendor Information</h2>
-
       <div className={styles.form}>
         <Input
           label="Vendor Name"

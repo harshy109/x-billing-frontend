@@ -42,3 +42,9 @@
   color: var(--color-danger);
   background: rgba(220, 38, 38, 0.1);
 }
+
+.actions{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
